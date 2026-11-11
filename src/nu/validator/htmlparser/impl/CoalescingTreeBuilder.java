@@ -71,6 +71,26 @@ public abstract class CoalescingTreeBuilder<T> extends TreeBuilder<T> {
 
     protected abstract void appendCommentToDocument(String comment) throws SAXException;
 
+    @Override protected final void appendProcessingInstruction(T parent,
+            String target, char[] buf, int start, int length)
+            throws SAXException {
+        appendProcessingInstruction(parent, target,
+                new String(buf, start, length));
+    }
+
+    protected abstract void appendProcessingInstruction(T parent, String target,
+            String data) throws SAXException;
+
+    @Override protected final void appendProcessingInstructionToDocument(
+            String target, char[] buf, int start, int length)
+            throws SAXException {
+        appendProcessingInstructionToDocument(target,
+                new String(buf, start, length));
+    }
+
+    protected abstract void appendProcessingInstructionToDocument(
+            String target, String data) throws SAXException;
+
     /**
      * @see nu.validator.htmlparser.impl.TreeBuilder#insertFosterParentedCharacters(char[], int, int, java.lang.Object, java.lang.Object)
      */

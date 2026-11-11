@@ -79,6 +79,19 @@ public class TokenPrinter implements TokenHandler, ErrorHandler {
         }
     }
 
+    public void processingInstruction(String target, char[] buf, int start,
+            int length) throws SAXException {
+        try {
+            writer.write('?');
+            writer.write(target);
+            writer.write(' ');
+            writer.write(buf, start, length);
+            writer.write('\n');
+        } catch (IOException e) {
+            throw new SAXException(e);
+        }
+    }
+
     public void doctype(String name, String publicIdentifier, String systemIdentifier, boolean forceQuirks) throws SAXException {
         try {
             writer.write('D');

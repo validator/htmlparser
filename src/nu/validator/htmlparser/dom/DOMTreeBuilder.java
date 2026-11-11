@@ -149,6 +149,26 @@ class DOMTreeBuilder extends CoalescingTreeBuilder<Element> {
         }
     }
 
+    @Override protected void appendProcessingInstruction(Element parent,
+            String target, String data) throws SAXException {
+        try {
+            parent.appendChild(
+                    document.createProcessingInstruction(target, data));
+        } catch (DOMException e) {
+            fatal(e);
+        }
+    }
+
+    @Override protected void appendProcessingInstructionToDocument(
+            String target, String data) throws SAXException {
+        try {
+            document.appendChild(
+                    document.createProcessingInstruction(target, data));
+        } catch (DOMException e) {
+            fatal(e);
+        }
+    }
+
     /**
      * 
      * @see nu.validator.htmlparser.impl.TreeBuilder#createElement(String, String, nu.validator.htmlparser.impl.HtmlAttributes, Object)

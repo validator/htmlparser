@@ -38,6 +38,7 @@ import nu.validator.saxtree.Element;
 import nu.validator.saxtree.Node;
 import nu.validator.saxtree.NodeType;
 import nu.validator.saxtree.ParentNode;
+import nu.validator.saxtree.ProcessingInstruction;
 
 class SAXTreeBuilder extends TreeBuilder<Element> {
 
@@ -84,6 +85,26 @@ class SAXTreeBuilder extends TreeBuilder<Element> {
         document.appendChild(new Comment(tokenizer, buf, start, length));
         if (wiretapLexicalHandler != null) {
             wiretapLexicalHandler.comment(buf, start, length);
+        }
+    }
+
+    @Override
+    protected void appendProcessingInstruction(Element parent, String target,
+            char[] buf, int start, int length) throws SAXException {
+        String data = new String(buf, start, length);
+        parent.appendChild(new ProcessingInstruction(tokenizer, target, data));
+        if (wiretapContentHandler != null) {
+            wiretapContentHandler.processingInstruction(target, data);
+        }
+    }
+
+    @Override
+    protected void appendProcessingInstructionToDocument(String target,
+            char[] buf, int start, int length) throws SAXException {
+        String data = new String(buf, start, length);
+        document.appendChild(new ProcessingInstruction(tokenizer, target, data));
+        if (wiretapContentHandler != null) {
+            wiretapContentHandler.processingInstruction(target, data);
         }
     }
 
