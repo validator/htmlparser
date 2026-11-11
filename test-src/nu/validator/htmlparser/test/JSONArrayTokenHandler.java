@@ -48,6 +48,8 @@ public class JSONArrayTokenHandler implements TokenHandler, ErrorHandler {
 
     private static final JSONString COMMENT = new JSONString("Comment");
 
+    private static final JSONString PROCESSING_INSTRUCTION = new JSONString("ProcessingInstruction");
+
     private static final JSONString CHARACTER = new JSONString("Character");
 
     private static final JSONString PARSE_ERROR = new JSONString("ParseError");
@@ -88,6 +90,16 @@ public class JSONArrayTokenHandler implements TokenHandler, ErrorHandler {
         flushCharacters();
         JSONArray token = new JSONArray();
         token.getValue().add(COMMENT);
+        token.getValue().add(new JSONString(new String(buf, start, length)));
+        array.getValue().add(token);
+    }
+
+    public void processingInstruction(String target, char[] buf, int start,
+            int length) throws SAXException {
+        flushCharacters();
+        JSONArray token = new JSONArray();
+        token.getValue().add(PROCESSING_INSTRUCTION);
+        token.getValue().add(new JSONString(target));
         token.getValue().add(new JSONString(new String(buf, start, length)));
         array.getValue().add(token);
     }
